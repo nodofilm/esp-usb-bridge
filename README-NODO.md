@@ -1,8 +1,9 @@
 # ESP-Prog-2 for NODO Staff
 
 The NODO Staff profile omits the UF2 USB drive. It keeps CDC UART, JTAG,
-the ESP-Prog-2 USB identity and hardware BOOT recovery. USB device revision
-`0x9001` identifies the first NODO profile. Its upstream base is ESP USB Bridge
+the ESP-Prog-2 USB vendor and product IDs, and hardware BOOT recovery.
+It reports the product name NODO PROGRAMMER. USB device revision `0x9001`
+identifies the first NODO profile. Its upstream base is ESP USB Bridge
 v1.2.1, which includes Espressif's target reset-release fix.
 
 Use ESP-IDF v5.4 and an ESP32-S3 toolchain. Use a clean build configuration
