@@ -63,7 +63,20 @@ menu "Bridge Configuration"
         help
             Logic level when LED3 is active (0=active low, 1=active high)
 
+    config BRIDGE_MSC_ENABLED
+        bool "Expose a USB mass-storage drive for UF2"
+        default y
+
+    config BRIDGE_USB_DEVICE_REVISION
+        hex "Override USB device release (bcdDevice)"
+        range 0x0000 0x9999
+        default 0x0000
+        help
+            Set a USB device release in binary-coded decimal.
+            Zero uses the release derived from the project version.
+
     config BRIDGE_MSC_VOLUME_LABEL
+        depends on BRIDGE_MSC_ENABLED
         string "Volume label shown in the MSC disc"
         default "ESPPROG_MSC"
         help

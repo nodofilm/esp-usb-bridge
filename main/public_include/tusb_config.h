@@ -6,6 +6,8 @@
 
 # pragma once
 
+#include "sdkconfig.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -25,8 +27,12 @@ extern "C" {
 #define CFG_TUD_CDC_RX_BUFSIZE      64
 #define CFG_TUD_CDC_TX_BUFSIZE      64
 
+#ifdef CONFIG_BRIDGE_MSC_ENABLED
 #define CFG_TUD_MSC                 1
 #define CFG_TUD_MSC_BUFSIZE         512
+#else
+#define CFG_TUD_MSC                 0
+#endif
 
 #define CFG_TUD_VENDOR              0
 #define CFG_TUD_HID                 0

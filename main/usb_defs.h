@@ -6,12 +6,16 @@
 
 #pragma once
 
+#include "sdkconfig.h"
+
 // USB Interface Numbers
 enum {
     ITF_NUM_CDC = 0,
     ITF_NUM_CDC_DATA,
     ITF_NUM_VENDOR,
+#ifdef CONFIG_BRIDGE_MSC_ENABLED
     ITF_NUM_MSC,
+#endif
     ITF_NUM_TOTAL
 };
 

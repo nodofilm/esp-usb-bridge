@@ -10,7 +10,9 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "tusb.h"
+#if CFG_TUD_MSC
 #include "msc.h"
+#endif
 #include "serial_handler.h"
 #include "serial_bridge.h"
 #include "rom/gpio.h"
@@ -25,7 +27,7 @@
 
 static const char *TAG = "bridge_main";
 
-#define TUSB_DESC_TOTAL_LEN (TUD_CONFIG_DESC_LEN + TUD_CDC_DESC_LEN + TUD_VENDOR_DESC_LEN + TUD_MSC_DESC_LEN)
+#define TUSB_DESC_TOTAL_LEN (TUD_CONFIG_DESC_LEN + TUD_CDC_DESC_LEN + TUD_VENDOR_DESC_LEN + CFG_TUD_MSC * TUD_MSC_DESC_LEN)
 
 static const tusb_desc_device_t descriptor_config = {
     .bLength = sizeof(descriptor_config),
@@ -74,7 +76,9 @@ static uint8_t const desc_configuration[] = {
     TUD_VENDOR_EUB_DESCRIPTOR(ITF_NUM_VENDOR, EUB_VENDORD_IFACE_STR_IDX, EPNUM_VENDOR, 0x80 | EPNUM_VENDOR, 64),
 
     // Interface number, string index, EP Out & EP In address, EP size
+#if CFG_TUD_MSC
     TUD_MSC_DESCRIPTOR(ITF_NUM_MSC, 6, EPNUM_MSC, 0x80 | EPNUM_MSC, 64),
+#endif
 };
 
 #define MAC_BYTES       6
@@ -92,7 +96,9 @@ static char const *string_desc_arr[] = {
     serial_descriptor,             // 3: Serials
     "CDC",
     CONFIG_DEBUG_PROBE_IFACE_NAME, // JTAG or CMSIS-DAP
+#if CFG_TUD_MSC
     "MSC",
+#endif
 
     /* JTAG_STR_DESC_INX 0x0A */
 };
@@ -258,7 +264,9 @@ void app_main(void)
     ESP_ERROR_CHECK(serial_bridge_init());
 
     tusb_init();
+#if CFG_TUD_MSC
     msc_init();
+#endif
 
     // dedic_gpio bundles are CPU-local; task must run on the same core that created them
     xTaskCreatePinnedToCore(tusb_device_task, "tusb_device_task", 4 * 1024, NULL, 5, NULL, esp_cpu_get_core_id());

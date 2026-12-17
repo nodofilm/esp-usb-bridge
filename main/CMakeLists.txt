@@ -7,10 +7,12 @@ else()
     list(APPEND dependencies "driver")
 endif()
 
-idf_component_register(SRCS "main.c"
-                            "msc.c"
-                            "eub_vendord.c"
-                            "serial_bridge.c"
+set(bridge_sources "main.c" "eub_vendord.c" "serial_bridge.c")
+if(CONFIG_BRIDGE_MSC_ENABLED)
+    list(APPEND bridge_sources "msc.c")
+endif()
+
+idf_component_register(SRCS ${bridge_sources}
                        REQUIRES ${dependencies}
                        LDFRAGMENTS "noflash.lf"
                        INCLUDE_DIRS "." "public_include")
@@ -41,6 +43,9 @@ endif()
 # Otherwise, set the version to 0.01
 if(NOT bcd_device)
     set(bcd_device "0x0001")
+endif()
+if(NOT CONFIG_BRIDGE_USB_DEVICE_REVISION EQUAL 0)
+    set(bcd_device "${CONFIG_BRIDGE_USB_DEVICE_REVISION}")
 endif()
 message(STATUS "bcdDevice value: ${bcd_device}")
 
